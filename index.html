@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smooth Mouse Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        #main {
+            position: absolute;
+            height: 250px;
+            width: 250px;
+            /* Modern Glassmorphic Look */
+            background: rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none; 
+            transform: translate(-50%, -50%);
+            transition: left 0.1s ease-out, top 0.1s ease-out; 
+        }
+
+        h4 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 2;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main">
+        <h4>HTML <br> CSS <br> JAVASCRIPT</h4>
+    </div>
+
+    <script>
+        let main=document.querySelector("#main");
+        window.addEventListener("mousemove",function(dets){
+            main.style.left=dets.clientX+"px";
+            main.style.top=dets.clientY+"px";
+        });
+    </script>
+</body>
+</html>
